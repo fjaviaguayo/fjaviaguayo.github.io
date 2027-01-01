@@ -1,6 +1,6 @@
 window.PUBLICATION = {
   "about": "I am a banking and compliance professional with over a decade of experience in the financial services industry, with a particular interest in Swiss banking regulation and anti-money laundering.\n\nOver the course of my career, I have worked at Mirabaud, Lombard Odier, BNP Paribas and J.P. Morgan, gaining experience in different banking environments and dealing with regulatory requirements such as CDB, LBA and FATCA.\n\nIn 2023, I obtained a Certificate of Advanced Studies (CAS) in Compliance in Financial Services from the University of Geneva.\n\nSpanish is my native language, and I am fluent in Arabic, French and English. My linguistic and cultural background has also contributed to my interest in international banking, cross-border compliance and Middle Eastern markets.",
-  "contactEmail": "fjaviaguayo@gmail.com",
+  "contactEmail": "contact@javieraguayo.net",
   "articles": [
     {
       "id": "de-risking",
@@ -109,7 +109,7 @@ window.PUBLICATION = {
     }
   ],
   "newsIntro": "The Latest Compliance News page of my website keeps you informed about the most recent developments in compliance, with a dedicated focus on Ccompliance in Geneva and across Switzerland. I provide timely updates on regulatory changes, legal developments, enforcement trends, and best practices that impact businesses operating in the Swiss market. Whether you are a compliance professional, legal advisor, or corporate decision-maker, this page offers clear, concise insights to help you stay aligned with evolving Swiss and Geneva-specific compliance requirements.",
-  "contactText": "Should you have any question or want to share any info with me, please write me a line to fjaviaguayo@gmail.com",
+  "contactText": "Should you have any question or want to share any info with me, please write me a line to contact@javieraguayo.net",
   "aboutWebsite": "I created this website to share my thoughts on Swiss banking, regulation and compliance, as well as to provide updates on relevant developments in the industry.\n\nBeyond reporting regulatory changes, I am particularly interested in how these requirements translate into everyday banking practice, the challenges they present and the questions they raise.\n\nCompliance is a field where regulation and business realities do not always align, and where professional judgement remains essential. Through this website, I hope to share some reflections on these issues and encourage discussion among fellow professionals.\n\nIf you have any comments, questions or different perspectives on the topics covered, please feel free to get in touch.",
   "disclaimer": "All views expressed on this website are personal and do not necessarily reflect those of my current or former employers. The content is provided for informational purposes and does not constitute legal or regulatory advice.",
   "portrait": "portrait.jpg"
