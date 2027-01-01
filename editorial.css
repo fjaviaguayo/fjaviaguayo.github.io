@@ -290,3 +290,8 @@ body.publication{background:var(--paper);line-height:1.6;-webkit-font-smoothing:
  .publication .news-archive .archive-copy h2{font-size:21px}
  .publication .source-filter{gap:8px}
 }
+
+/* Identify outbound news links without adding a second action or page. */
+.publication .news-external-mark{font:400 12px/1.4 var(--sans);color:var(--red);white-space:nowrap}
+.publication .news-unlinked:hover{background:none}
+.publication .news-unlinked:hover .archive-copy h2{color:var(--ink)}

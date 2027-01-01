@@ -25,6 +25,14 @@
     for(const p of d.pages){for(const b of p.blocks){if(b.type==='link'&&(!b.text.trim()||!safeUrl(b.url)))return 'Complete every link block on '+p.title+' with a label and an HTTP or HTTPS URL.'}}
     return '';
   }
+  // Display the revised default without overwriting published content or invalidating saved drafts.
+  const defaultIntros={analysis:"Independent perspectives on Swiss banking and compliance, focusing on how regulatory requirements translate into everyday banking practice and the challenges they raise.",news:"Selected regulatory developments, enforcement actions and industry updates relevant to Swiss banking and compliance, with direct links to the original sources."};
+  const legacyNewsIntro="The Latest Compliance News page of my website keeps you informed about the most recent developments in compliance, with a dedicated focus on Ccompliance in Geneva and across Switzerland. I provide timely updates on regulatory changes, legal developments, enforcement trends, and best practices that impact businesses operating in the Swiss market. Whether you are a compliance professional, legal advisor, or corporate decision-maker, this page offers clear, concise insights to help you stay aligned with evolving Swiss and Geneva-specific compliance requirements.";
+  function introduction(d,kind){
+    const value=d[kind+'Intro'];
+    if(value==null||(kind==='news'&&String(value).trim()===legacyNewsIntro))return defaultIntros[kind]||'';
+    return String(value);
+  }
   function fingerprint(d){let h=2166136261;for(const c of JSON.stringify(d)){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return (h>>>0).toString(16)}
-  root.PublicationModel={builtins,copy,normalize,addPage,removePage,move,safeUrl,validate,fingerprint,draftKey:'aguayo-editor-draft-v4'};
+  root.PublicationModel={builtins,copy,normalize,addPage,removePage,move,safeUrl,validate,introduction,fingerprint,draftKey:'aguayo-editor-draft-v4'};
 })(typeof window!=='undefined'?window:globalThis);
