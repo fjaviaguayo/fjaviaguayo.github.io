@@ -359,3 +359,12 @@ body.publication{min-height:100vh;display:flex;flex-direction:column}
  .publication .site-footer .footer{grid-template-columns:minmax(0,1fr);gap:15px;padding:23px 0 19px}
  .publication .site-footer .footer-navigation{justify-content:flex-start;margin:0;gap:10px 17px}
 }
+
+/* Privacy notice — consistent with the existing reading pages. */
+.publication .legal-page{max-width:850px;margin:0 auto}
+.publication .legal-copy{max-width:760px}
+.publication .legal-copy p{font:400 15px/1.8 var(--sans);margin:0 0 18px;color:var(--muted);overflow-wrap:anywhere}
+.publication .legal-copy h2{font:400 25px/1.3 var(--serif);margin:27px 0 10px;color:var(--ink)}
+.publication .legal-copy a{color:var(--red);text-decoration:underline;text-underline-offset:3px}
+.publication .legal-copy .legal-updated{font-size:12px;margin-top:30px;border-top:1px solid var(--line);padding-top:14px}
+@media(max-width:740px){.publication .legal-copy h2{font-size:22px}.publication .legal-copy p{font-size:14px}}

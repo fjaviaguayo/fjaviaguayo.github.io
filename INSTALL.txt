@@ -1,0 +1,55 @@
+SEO, SOCIAL SHARING & PRIVACY UPDATE
+===================================
+
+The existing content.js, photographs, fonts, CNAME and domain settings are not
+included in this package and must remain in your repository.
+
+1. Open https://github.com/fjaviaguayo/fjaviaguayo.github.io
+   Go to Code > Add file > Upload files. Upload the nine files INSIDE
+   website-files/ into the repository root (not the folder itself).
+   Commit changes to main.
+
+2. Go to Code > Add file > Create new file.
+   Name the file exactly .github/workflows/publish.yml
+   Open publish.yml from the extracted package, copy its entire contents into
+   the new GitHub file, and commit it to main.
+
+3. Open Settings > Pages. Under Build and deployment > Source,
+   choose GitHub Actions instead of Deploy from a branch.
+   Do not change the domain field or DNS. Do not create a second workflow.
+   An initial workflow run may fail before this source setting is changed.
+
+4. Open the Actions tab, choose "Build and publish editorial website",
+   click Run workflow, choose main, then Run workflow again.
+   Wait for the workflow to finish successfully. A brief deployment delay is
+   possible during the source change.
+
+5. Check the site after deployment:
+   https://javieraguayo.net/
+   https://javieraguayo.net/analysis/de-risking/
+   https://javieraguayo.net/analysis/
+   https://javieraguayo.net/privacy/
+   https://javieraguayo.net/sitemap.xml
+
+   When HTTPS is valid, use LinkedIn's Post Inspector to test a new article URL:
+   https://www.linkedin.com/post-inspector/
+   Preview images are generated from the title/category. Preview.jpg illustrates
+   the style; it is not a file to upload manually.
+
+FUTURE EDITS
+------------
+Continue using editor.html exactly as before. Download content.js from the
+editor and upload it to the repository. The workflow automatically generates
+all public HTML pages, social images and a sitemap at every main-branch commit.
+Old hash bookmarks redirect to the new URLs in the generated website.
+Do not manually upload _site or regenerate individual articles.
+
+The privacy notice uses the public publisher identity and contact address; it
+reflects GitHub Pages, ImprovMX and Gmail and does not add analytics, cookies
+or embedded social widgets. Review the actual cloud transfer arrangements,
+retention practice, and service privacy settings before publication. Do not
+publish a private email address. The notice is a practical starting point, not
+a guarantee of legal compliance.
+
+If the deployment fails, send the failing Actions step screenshot. Do not
+remove the custom domain or edit nameservers.
