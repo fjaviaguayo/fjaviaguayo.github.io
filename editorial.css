@@ -295,3 +295,61 @@ body.publication{background:var(--paper);line-height:1.6;-webkit-font-smoothing:
 .publication .news-external-mark{font:400 12px/1.4 var(--sans);color:var(--red);white-space:nowrap}
 .publication .news-unlinked:hover{background:none}
 .publication .news-unlinked:hover .archive-copy h2{color:var(--ink)}
+
+
+/* Phase 4 — author profile, direct contact and a cohesive publication footer. */
+body.publication{min-height:100vh;display:flex;flex-direction:column}
+.publication main.wrap{flex:1;min-width:0}
+.publication .profile-page{max-width:1020px;min-height:0;padding-bottom:10px}
+.publication .profile-heading{border-bottom:1px solid var(--line);padding-bottom:24px;margin-bottom:28px}
+.publication .profile-heading h1{margin:0;font-size:clamp(34px,4vw,49px)}
+.publication .about-layout{display:grid;grid-template-columns:minmax(0,1fr) 245px;gap:46px;align-items:start}
+.publication .about-without-portrait{grid-template-columns:minmax(0,760px)}
+.publication .about-copy{min-width:0}
+.publication .about-copy p{font:400 15px/1.85 var(--sans);margin:0 0 18px;color:var(--ink);overflow-wrap:anywhere}
+.publication .biography>p:first-child{font:400 20px/1.6 var(--serif);letter-spacing:-.25px;margin-bottom:22px}
+.publication .about-copy .about-website{margin-top:26px;padding-top:22px;border-top:1px solid var(--line)}
+.publication .about-copy h2{font:400 25px/1.3 var(--serif);margin:0 0 15px;letter-spacing:-.5px}
+.publication .author-portrait{width:100%;max-width:245px;margin:0}
+.publication .author-portrait img{border:0;display:block;width:100%;height:auto}
+.publication .author-portrait:after{margin-top:0;width:100%;height:3px}
+.publication .profile-action{display:inline-flex;align-items:center;gap:18px;padding:9px 0 4px;font:700 13px/1.4 var(--sans);border-bottom:1px solid var(--red)}
+.publication .profile-action span{font-size:17px;color:var(--red)}
+.publication .profile-disclaimer{max-width:760px;border-top:1px solid var(--line);padding:20px 0 0;margin:29px 0 0;scroll-margin-top:20px}
+.publication .profile-disclaimer h2{font:700 12px/1.5 var(--sans);margin:0 0 7px;color:var(--ink)}
+.publication .profile-disclaimer p{font:italic 400 12px/1.7 var(--sans);color:var(--muted);margin:0}
+.publication .profile-disclaimer:focus-visible{outline:2px solid var(--red);outline-offset:6px}
+.publication .contact-panel{max-width:760px}
+.publication .contact-copy p{font:400 17px/1.75 var(--sans);color:var(--muted);margin:0 0 24px}
+.publication .contact-method{background:#f3f1eb;border-top:3px solid var(--red);padding:24px 28px;max-width:600px;min-width:0}
+.publication .contact-label{display:block;font:700 11px/1.5 var(--sans);color:var(--muted);margin-bottom:8px}
+.publication .contact-address{font:400 clamp(21px,2.8vw,29px)/1.35 var(--serif);color:var(--ink);display:inline-flex;align-items:baseline;gap:10px;max-width:100%;overflow-wrap:anywhere}
+.publication .contact-address:hover{color:var(--red);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.publication .contact-address span{font:400 16px/1.5 var(--sans);color:var(--red);flex:none}
+.publication .site-footer{background:var(--navy);color:#fff;border-top:3px solid var(--red);margin-top:48px}
+.publication .site-footer .footer{margin:0 auto;border:0;padding:26px 0 20px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:19px 28px;align-items:start}
+.publication .site-footer .footer-brand{font:400 22px/1.2 var(--serif);color:#fff;letter-spacing:-.4px}
+.publication .site-footer .footer-brand:hover{text-decoration:underline;color:#fff}
+.publication .site-footer .footer-identity p{max-width:490px;color:#d5dee5;font-size:12px;line-height:1.65;margin-top:8px}
+.publication .site-footer .footer-navigation{gap:9px 20px;padding-top:5px;max-width:460px;font-size:12px;justify-content:flex-end}
+.publication .site-footer .footer-navigation a,.publication .site-footer .footer-note a{color:#fff}
+.publication .site-footer .footer-navigation a:hover,.publication .site-footer .footer-note a:hover{text-decoration:underline;text-underline-offset:3px;color:#fff}
+.publication .site-footer .footer-note{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:7px 17px;border-color:#ffffff30;padding:13px 0 0;font:400 11px/1.5 var(--sans);color:#d5dee5}
+.publication .site-footer .footer-note a{text-decoration:underline;text-underline-offset:3px}
+.publication .site-footer a:focus-visible{outline:2px solid #fff;outline-offset:4px}
+@media(max-width:740px){
+ .publication .profile-heading{padding-bottom:19px;margin-bottom:22px}
+ .publication .profile-heading h1{font-size:clamp(32px,8.5vw,42px)}
+ .publication .about-layout{display:flex;flex-direction:column-reverse;gap:22px}
+ .publication .author-portrait{width:142px;max-width:100%;margin:0}
+ .publication .about-copy p{font-size:14px;line-height:1.8}
+ .publication .biography>p:first-child{font-size:19px;line-height:1.6}
+ .publication .about-copy h2{font-size:23px}
+ .publication .profile-disclaimer{margin-top:26px}
+ .publication .contact-copy p{font-size:15px;margin-bottom:18px}
+ .publication .contact-method{padding:19px 18px}
+ .publication .contact-address{font-size:clamp(18px,5vw,24px)}
+ .publication .site-footer{margin-top:35px}
+ .publication .site-footer .footer{grid-template-columns:minmax(0,1fr);gap:15px;padding:23px 0 19px}
+ .publication .site-footer .footer-navigation{justify-content:flex-start;margin:0;gap:10px 17px}
+}
