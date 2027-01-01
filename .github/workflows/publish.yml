@@ -1,5 +1,4 @@
-.github/workflows/publish.yml
-name: Build and publish editorial website
+
 on:
   push:
     branches: [main]
