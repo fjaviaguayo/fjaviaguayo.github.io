@@ -1,16 +1,22 @@
 /* Editorial refinement — loaded only by the public site.
-   Existing editor, publication model and content are unchanged. */
-@font-face{font-family:JA Lora;src:url('ja-lora-regular.woff') format('woff');font-weight:400;font-style:normal;font-display:swap}
-@font-face{font-family:JA Lora;src:url('ja-lora-bold.woff') format('woff');font-weight:700;font-style:normal;font-display:swap}
-@font-face{font-family:JA Lora;src:url('ja-lora-italic.woff') format('woff');font-weight:400;font-style:italic;font-display:swap}
-@font-face{font-family:JA Inter;src:url('ja-inter-regular.woff') format('woff');font-weight:400;font-style:normal;font-display:swap}
-@font-face{font-family:JA Inter;src:url('ja-inter-bold.woff') format('woff');font-weight:700;font-style:normal;font-display:swap}
+   Existing editor, publication model and content are unchanged.
+   Prefer the preloaded fonts; on very slow first visits use the fallback
+   rather than swapping typefaces late and shifting already visible text. */
+@font-face{font-family:JA Lora;src:url('ja-lora-regular.woff') format('woff');font-weight:400;font-style:normal;font-display:optional}
+@font-face{font-family:JA Lora;src:url('ja-lora-bold.woff') format('woff');font-weight:700;font-style:normal;font-display:optional}
+@font-face{font-family:JA Lora;src:url('ja-lora-italic.woff') format('woff');font-weight:400;font-style:italic;font-display:optional}
+@font-face{font-family:JA Inter;src:url('ja-inter-regular.woff') format('woff');font-weight:400;font-style:normal;font-display:optional}
+@font-face{font-family:JA Inter;src:url('ja-inter-bold.woff') format('woff');font-weight:700;font-style:normal;font-display:optional}
 :root{
  --ink:#182b3e;--navy:#172d42;--muted:#58636b;--red:#a32b33;
  --paper:#fcfbf8;--line:#d9d8d1;--soft:#efede7;--serif:'JA Lora',Georgia,'Times New Roman',serif;
  --sans:'JA Inter',Arial,Helvetica,sans-serif;
 }
 body.publication{background:var(--paper);line-height:1.6;-webkit-font-smoothing:antialiased}
+/* Keep the footer below the initial viewport until app.js renders the route.
+   :empty stops matching immediately when the real content is inserted;
+   no artificial spacing remains on rendered pages. */
+.publication #main:empty{min-height:100vh}
 .publication .wrap{width:min(1192px,calc(100% - 80px))}
 .publication .topline{height:4px}
 .publication .masthead-top{padding:21px 0 20px;gap:18px}
