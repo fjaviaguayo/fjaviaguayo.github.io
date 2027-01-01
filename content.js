@@ -60,6 +60,12 @@ window.PUBLICATION = {
   ],
   "news": [
     {
+      "id": "lzdjzg9l8agmyda9iwc",
+      "title": "CDB 27: What will change for banks?",
+      "source": "Swiss Bankers Association",
+      "url": "https://www.swissbanking.ch/en/media-politics/news/insight-4-26-en-cdb-27-what-will-change-for-banks"
+    },
+    {
       "id": "finma-risk",
       "title": "FINMA Risk Monitor 2026: growing interlinkages between financial and non-financial risks",
       "source": "FINMA",
@@ -112,5 +118,33 @@ window.PUBLICATION = {
   "contactText": "Should you have any question or want to share any info with me, please write me a line to contact@javieraguayo.net",
   "aboutWebsite": "I created this website to share my thoughts on Swiss banking, regulation and compliance, as well as to provide updates on relevant developments in the industry.\n\nBeyond reporting regulatory changes, I am particularly interested in how these requirements translate into everyday banking practice, the challenges they present and the questions they raise.\n\nCompliance is a field where regulation and business realities do not always align, and where professional judgement remains essential. Through this website, I hope to share some reflections on these issues and encourage discussion among fellow professionals.\n\nIf you have any comments, questions or different perspectives on the topics covered, please feel free to get in touch.",
   "disclaimer": "All views expressed on this website are personal and do not necessarily reflect those of my current or former employers. The content is provided for informational purposes and does not constitute legal or regulatory advice.",
-  "portrait": "portrait.jpg"
+  "portrait": "portrait.jpg",
+  "pages": [],
+  "navigation": [
+    {
+      "key": "home",
+      "label": "Home",
+      "visible": true
+    },
+    {
+      "key": "analysis",
+      "label": "Analysis",
+      "visible": true
+    },
+    {
+      "key": "news",
+      "label": "Regulatory news",
+      "visible": true
+    },
+    {
+      "key": "about",
+      "label": "About",
+      "visible": true
+    },
+    {
+      "key": "contact",
+      "label": "Contact",
+      "visible": true
+    }
+  ]
 };
