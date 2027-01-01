@@ -70,13 +70,55 @@ function articlePage(a){
   const txt=a.body?(a.bodyFormat==='markdown'?renderArticleBody(a):'<p>'+esc(a.excerpt)+'</p>'+renderArticleBody(a)):'<div class="notice">This article has not been added yet.</div>';
   return '<article class="page reading-page"><a class="back" href="#analysis">← Back to analysis</a><header class="reading-header">'+'<div class="meta"><span class="category">'+esc(a.category)+'</span></div><h1>'+esc(a.title)+'</h1><div class="reading-byline">'+(data.portrait==='portrait.jpg'?'<img src="portrait.jpg" alt="" width="32" height="32">':'')+'<span class="reading-author">'+esc(byline.author)+'</span>'+(byline.publicationDate?'<span class="reading-date"><span aria-hidden="true">·</span> '+esc(byline.publicationDate)+'</span>':'')+(readingTime(a)?'<span class="reading-time"><span aria-hidden="true">·</span> '+esc(readingTime(a))+'</span>':'')+'</div></header><div class="reading-content">'+txt+'</div></article>'+(related.length?'<section class="related-reading" aria-label="Related analysis"><div class="section-head"><h2>Related analysis</h2><a href="#analysis" class="small-link">All analysis</a></div><div class="related-grid">'+related.map(article).join('')+'</div></section>':'')+((prev||next)?'<nav class="article-pager" aria-label="Article navigation">'+(prev?'<a href="#article/'+enc(prev.id)+'"><small>← Previous analysis</small><strong>'+esc(prev.title)+'</strong></a>':'<span></span>')+(next?'<a href="#article/'+enc(next.id)+'"><small>Next analysis →</small><strong>'+esc(next.title)+'</strong></a>':'')+'</nav>':'');
 }
-function analysis(){let cats=['All',...new Set(data.articles.map(a=>a.category).filter(Boolean))];if(!cats.includes(selected))selected='All';main.innerHTML='<section class="page"><div class="eyebrow">Analysis</div><h1>Perspectives on compliance.</h1><p>Explore the independent analysis by topic.</p><div class="filters" role="group" aria-label="Filter articles">'+cats.map(c=>'<button class="'+(selected===c?'active':'')+'" data-filter="'+esc(c)+'" aria-pressed="'+(selected===c)+'">'+esc(c)+'</button>').join('')+'</div><div class="article-list">'+(data.articles.filter(a=>selected==='All'||a.category===selected).map(article).join('')||'<p class="empty">No analysis for this topic.</p>')+'</div></section>';main.querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>{selected=b.dataset.filter;analysis()})}
+// A browsable editorial archive. All entries come from the same publication data.
+const itemCount=(n,noun)=>n+' '+noun+(n===1?'':'s');
+const archiveArticle=a=>{
+ const when=bylineParts(a).publicationDate;
+ return '<article class="archive-row"><a class="archive-entry" href="#article/'+enc(a.id)+'"><div class="archive-meta">'+(a.category?'<span class="category">'+esc(a.category)+'</span>':'')+(when?'<span>'+esc(when)+'</span>':'')+(readingTime(a)?'<span>'+esc(readingTime(a))+'</span>':'')+'</div><div class="archive-copy"><h2>'+esc(a.title)+'</h2>'+(a.excerpt?'<p>'+esc(a.excerpt)+'</p>':'')+'</div><span class="archive-arrow" aria-hidden="true">→</span></a></article>';
+};
+const matchingArticles=()=>data.articles.filter(a=>selected==='All'||a.category===selected);
+const archiveArticles=items=>items.map(archiveArticle).join('')||'<p class="empty archive-empty">No analysis for this topic.</p>';
+function analysis(){
+ const cats=['All',...new Set(data.articles.map(a=>a.category).filter(Boolean))];
+ if(!cats.includes(selected))selected='All';
+ const items=matchingArticles();
+ main.innerHTML='<section class="page archive-page analysis-archive"><header class="archive-heading"><h1>Analysis</h1></header><div class="archive-toolbar"><div class="filters archive-filters" role="group" aria-label="Filter by topic">'+cats.map(c=>'<button type="button" class="'+(selected===c?'active':'')+'" data-filter="'+esc(c)+'" aria-pressed="'+(selected===c)+'">'+esc(c==='All'?'All topics':c)+'</button>').join('')+'</div><p id="analysis-count" class="archive-count" role="status">'+itemCount(items.length,'article')+'</p></div><div id="analysis-results" class="archive-list">'+archiveArticles(items)+'</div></section>';
+ const buttons=main.querySelectorAll('[data-filter]');
+ buttons.forEach(b=>b.onclick=()=>{
+  selected=b.dataset.filter;
+  buttons.forEach(btn=>{const active=btn.dataset.filter===selected;btn.classList.toggle('active',active);btn.setAttribute('aria-pressed',String(active))});
+  const entries=matchingArticles();
+  document.getElementById('analysis-results').innerHTML=archiveArticles(entries);
+  document.getElementById('analysis-count').textContent=itemCount(entries.length,'article');
+ });
+}
+let selectedSource='';
+function archiveNews(n){
+ const url=safeUrl(n.url);
+ const href=url||'#news/'+enc(n.id);
+ return '<article class="archive-row news-archive-row"><a class="archive-entry" href="'+esc(href)+'"'+(url?' target="_blank" rel="noopener noreferrer" aria-label="'+esc(n.title+(n.source?' — '+n.source:'')+' (opens in a new tab)')+'"':'')+'><div class="archive-meta"><span class="news-source">'+esc(n.source||'News')+'</span></div><div class="archive-copy"><h2>'+esc(n.title)+'</h2></div><span class="archive-arrow" aria-hidden="true">'+(url?'↗':'→')+'</span></a></article>';
+}
+const matchingNews=()=>data.news.filter(n=>!selectedSource||n.source===selectedSource);
+const archiveNewsList=items=>items.map(archiveNews).join('')||'<p class="empty archive-empty">No news from this source.</p>';
+function regulatoryNews(){
+ const sources=[...new Set(data.news.map(n=>n.source).filter(Boolean))].sort((a,b)=>a.localeCompare(b));
+ if(!sources.includes(selectedSource))selectedSource='';
+ const items=matchingNews();
+ main.innerHTML='<section class="page archive-page news-archive"><header class="archive-heading"><h1>Regulatory news</h1>'+(data.newsIntro?'<p class="archive-intro">'+esc(data.newsIntro)+'</p>':'')+'</header><div class="archive-toolbar news-toolbar"><label class="source-filter" for="news-source-filter">Source <select id="news-source-filter"><option value="">All sources</option>'+sources.map(source=>'<option value="'+esc(source)+'"'+(source===selectedSource?' selected':'')+'>'+esc(source)+'</option>').join('')+'</select></label><p id="news-count" class="archive-count" role="status">'+itemCount(items.length,'item')+'</p></div><div id="news-results" class="archive-list">'+archiveNewsList(items)+'</div></section>';
+ const select=document.getElementById('news-source-filter');
+ select.onchange=()=>{
+  selectedSource=select.value;
+  const entries=matchingNews();
+  document.getElementById('news-results').innerHTML=archiveNewsList(entries);
+  document.getElementById('news-count').textContent=itemCount(entries.length,'item');
+ };
+}
 function render(){let [route,id]=location.hash.slice(1).split('/');route=route||'home';try{id=decodeURIComponent(id||'')}catch{id=''}const current=route==='article'?'analysis':route==='page'?'page/'+id:route;document.querySelectorAll('[data-page]').forEach(a=>{const active=a.dataset.page===current;a.classList.toggle('active',active);active?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
 if(route==='home')home();
 else if(route==='analysis')analysis();
 else if(route==='article'){const a=data.articles.find(a=>a.id===id);main.innerHTML=a?articlePage(a):'<section class="page"><h1>Article not found</h1><a href="#analysis">View all analysis</a></section>'}
 else if(route==='news'&&id){const n=data.news.find(n=>n.id===id);const url=n?safeUrl(n.url):'';main.innerHTML=n?'<article class="page"><a class="back" href="#news">Back to regulatory news</a><div class="eyebrow">Regulatory news</div><h1>'+esc(n.title)+'</h1>'+(n.source?'<p>'+esc(n.source)+'</p>':'')+(url?'<a class="contact-link" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">Read the original source</a>':'<div class="notice">Design preview: this headline was provided in the original screenshot. A verified source link still needs to be added.</div>')+'</article>':'<section class="page"><h1>News item not found</h1><a href="#news">View news</a></section>'}
-else if(route==='news')main.innerHTML='<section class="page news-page"><div class="eyebrow">Regulatory news</div><h1>Developments to follow.</h1><p>'+esc(data.newsIntro||'Updates and headlines relevant to Swiss banking and compliance.')+'</p>'+newsList()+'</section>';
+else if(route==='news')regulatoryNews();
 else if(route==='about'){const paragraphs=s=>String(s||'').split(/\n\s*\n/).filter(Boolean).map(v=>'<p>'+esc(v)+'</p>').join('');main.innerHTML='<section class="page about-page"><h1>About Javier Aguayo</h1><div class="about-layout"><div class="about-copy">'+paragraphs(data.about)+(data.aboutWebsite?'<h2>About this website</h2>'+paragraphs(data.aboutWebsite):'')+'<a class="small-link" href="#contact">Get in touch</a>'+(data.disclaimer?'<p class="author-disclaimer">'+esc(data.disclaimer)+'</p>':'')+'</div>'+(data.portrait==='portrait.jpg'?'<figure class="author-portrait"><img src="portrait.jpg" alt="Portrait of Javier Aguayo" width="403" height="576"></figure>':'')+'</div></section>';}
 else if(route==='page'){const p=data.pages.find(p=>p.id===id);const block=b=>{const tx=esc(b.text);if(b.type==='heading')return '<h2>'+tx+'</h2>';if(b.type==='list')return '<ul>'+b.text.split(/\n/).filter(l=>l.trim()).map(l=>'<li>'+esc(l)+'</li>').join('')+'</ul>';if(b.type==='link'){const url=safeUrl(b.url);return url?'<p><a class="custom-link" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+tx+'</a></p>':''}return b.text.split(/\n\s*\n/).filter(p=>p.trim()).map(v=>'<p>'+esc(v)+'</p>').join('')};main.innerHTML=p?'<article class="page custom-page"><h1>'+esc(p.title)+'</h1><div class="article-body rich">'+p.blocks.map(block).join('')+'</div></article>':'<section class="page"><h1>Page not found</h1><a class="small-link" href="#home">Return home</a></section>';}
 else if(route==='contact')main.innerHTML='<section class="page"><div class="eyebrow">Contact</div><h1>Get in touch.</h1>'+(data.contactEmail?'<p>'+esc(data.contactText?data.contactText.replace(data.contactEmail,'').trim():'For professional correspondence:')+' <a class="contact-link" href="mailto:'+esc(data.contactEmail)+'">'+esc(data.contactEmail)+'</a>.</p>':'<p>Contact details will be added before the website goes live.</p>')+'</section>';
