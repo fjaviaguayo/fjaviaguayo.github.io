@@ -197,11 +197,11 @@ body.publication{background:var(--paper);line-height:1.6;-webkit-font-smoothing:
 }
 .publication .feature-illustration img{
  position:absolute;inset:0;display:block;width:100%;height:100%;
- object-fit:cover;object-position:52% 56%;
+ object-fit:cover;object-position:38% 56%;
 }
 .publication .feature-illustration figcaption{
  position:absolute;right:0;bottom:0;left:0;padding:7px 8px;
- background:#172d42eb;color:#fff;line-height:1.35;font:400 10px/1.4 var(--sans);
+ background:#172d42f0;color:#fff;line-height:1.35;font:400 10px/1.35 var(--sans);
  letter-spacing:.05px;text-align:center;
 }
 .publication .reading-page{max-width:760px}
@@ -220,7 +220,7 @@ body.publication{background:var(--paper);line-height:1.6;-webkit-font-smoothing:
  .publication .feature-with-image .feature-copy{padding:24px}
  .publication .feature-with-image h2{font-size:32px}
  .publication .feature-illustration{min-height:0;height:160px;width:100%}
- .publication .feature-illustration img{object-position:50% 60%}
+ .publication .feature-illustration img{object-position:50% 50%}
  .publication .feature-illustration figcaption{left:auto;text-align:right}
 }
 @media(max-width:740px){
@@ -228,9 +228,15 @@ body.publication{background:var(--paper);line-height:1.6;-webkit-font-smoothing:
  .publication .feature-with-image .feature-copy{padding:23px 20px 20px}
  .publication .feature-with-image h2{font-size:clamp(25px,7vw,33px);letter-spacing:-.6px}
  .publication .feature-illustration{width:100%;height:clamp(150px,42vw,210px);min-height:0}
- .publication .feature-illustration img{object-position:50% 62%}
+ .publication .feature-illustration img{object-position:50% 50%}
  .publication .feature-illustration figcaption{left:auto;text-align:right}
  .publication .reading-header h1{font-size:clamp(28px,7.1vw,36px);letter-spacing:-.7px}
  .publication .reading-byline{gap:6px 8px;line-height:1.45}
  .publication .reading-byline img{margin-right:1px}
 }
+
+/* Photograph credit — source and licence apply to the image, not the article. */
+.publication .feature-illustration figcaption span{display:block}
+.publication .feature-illustration figcaption a{color:#fff;text-decoration:underline;text-underline-offset:2px}
+.publication .feature-illustration .photo-location{font-size:11px;font-weight:700}
+.publication .feature-illustration .photo-crop{color:#d9e0e6;font-size:9px}
