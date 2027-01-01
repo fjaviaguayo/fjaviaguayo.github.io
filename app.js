@@ -29,7 +29,7 @@ const articleIllustrations={
 function featureIllustration(article){
  const image=articleIllustrations[article.id];
  if(!image)return '';
- return '<figure class="feature-illustration"><img src="'+esc(image.src)+'" alt="'+esc(image.alt)+'" width="'+image.width+'" height="'+image.height+'" fetchpriority="high"><figcaption><span class="photo-location">Rue de la Corraterie, Geneva</span><span><a href="https://commons.wikimedia.org/wiki/File:Gen%C3%A8ve_-_Immeubles_Rue_de_la_Corraterie.jpg" target="_blank" rel="noopener noreferrer">Aniacra / Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a></span><span class="photo-crop">Cropped for display</span></figcaption></figure>';
+ return '<figure class="feature-illustration"><img src="'+esc(image.src)+'" alt="'+esc(image.alt)+'" width="'+image.width+'" height="'+image.height+'" fetchpriority="high"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Gen%C3%A8ve_-_Immeubles_Rue_de_la_Corraterie.jpg" title="Photo by Aniacra, Wikimedia Commons" target="_blank" rel="noopener noreferrer">Aniacra</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a> · cropped</figcaption></figure>';
 }
 function featureArticle(a){
  const picture=featureIllustration(a);
