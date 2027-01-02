@@ -22,10 +22,15 @@ function bylineParts(a){
 const articleIllustrations={
  'de-risking':{src:'geneva-corraterie.webp',alt:'Swiss and Geneva flags along the historic buildings of Rue de la Corraterie, Geneva',width:960,height:720}
 };
+// Match the new article by title as well as its eventual readable slug, so the photo
+// works even while the article is still a local draft with a temporary ID.
+const transparencyIllustration={src:'federal-palace-bern.webp',alt:'The Federal Palace of Switzerland in Bern, with its domed roof and stone facade',width:960,height:838};
 function featureIllustration(article){
- const image=articleIllustrations[article.id];
+ const isTransparency=/^(?:the )?swiss transparency register\b/i.test(String(article.title||'').trim())||/^the-swiss-transparency-register(?:-|$)/.test(String(article.id||''));
+ const image=isTransparency?transparencyIllustration:articleIllustrations[article.id];
  if(!image)return '';
- return '<figure class="feature-illustration"><img src="'+esc(image.src)+'" alt="'+esc(image.alt)+'" width="'+image.width+'" height="'+image.height+'" fetchpriority="high"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Gen%C3%A8ve_-_Immeubles_Rue_de_la_Corraterie.jpg" title="Photo by Aniacra, Wikimedia Commons" target="_blank" rel="noopener noreferrer">Aniacra</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a> · cropped</figcaption></figure>';
+ const caption=isTransparency?'<a href="https://commons.wikimedia.org/wiki/File:Federal_Palace_of_Switzerland_Bundeshaus_im_Bern_by_Robbie_Conceptuel.png" title="Photo by Robbie Conceptuel, CC0, Wikimedia Commons" target="_blank" rel="noopener noreferrer">Federal Palace, Bern</a>':'<a href="https://commons.wikimedia.org/wiki/File:Gen%C3%A8ve_-_Immeubles_Rue_de_la_Corraterie.jpg" title="Photo by Aniacra, Wikimedia Commons" target="_blank" rel="noopener noreferrer">Aniacra</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a> · cropped';
+ return '<figure class="feature-illustration"><img src="'+esc(image.src)+'" alt="'+esc(image.alt)+'" width="'+image.width+'" height="'+image.height+'"'+(isTransparency?' style="object-position:50% 18%"':'')+' fetchpriority="high"><figcaption>'+caption+'</figcaption></figure>';
 }
 function featureArticle(a){
  const picture=featureIllustration(a);
@@ -145,7 +150,7 @@ function prepare(markup){
  if(!clean)return markup;
  // Transform internal route links, not in-page anchors or external links.
  return markup.replace(/href="#((?:home|analysis|news|about|contact|privacy|article\/[^"]+|page\/[^"]+)(?:\/disclaimer)?)"/g,(_,key)=>'href="'+esc(link(key))+'"')
- .replace(/src="(portrait\.jpg|geneva-corraterie\.webp)"/g,'src="/$1"');
+ .replace(/src="(portrait\.jpg|geneva-corraterie\.webp|federal-palace-bern\.webp)"/g,'src="/$1"');
 }
 function navigationMarkup(footer=false,active=''){
  return data.navigation.filter(n=>n.visible&&(!footer||n.key!=='home')).map(n=>'<a href="'+esc(link(n.key))+'"'+(!footer?' data-page="'+esc(n.key)+'"'+(n.key===active?' class="active" aria-current="page"':''):'')+'>'+esc(n.label)+'</a>').join('');

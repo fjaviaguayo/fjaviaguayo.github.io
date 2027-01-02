@@ -15,10 +15,13 @@ const view=create(model,data,{clean:true}),esc=view.esc;
 const version=crypto.createHash('sha256').update(raw).digest('hex').slice(0,12);
 const template=fs.readFileSync(path.join(root,'index.html'),'utf8');
 fs.rmSync(out,{recursive:true,force:true});fs.mkdirSync(out,{recursive:true});
-const required=['style.css','editorial.css','app.js','publication-view.js','publication-model.js','content.js','editor.html','editor.js','ja-favicon.png','ja-lora-regular.woff','ja-lora-bold.woff','ja-lora-italic.woff','ja-inter-regular.woff','ja-inter-bold.woff','geneva-corraterie.webp','portrait.jpg'];
+const required=['style.css','editorial.css','app.js','publication-view.js','publication-model.js','content.js','editor.html','editor.js','ja-favicon.png','ja-lora-regular.woff','ja-lora-bold.woff','ja-lora-italic.woff','ja-inter-regular.woff','ja-inter-bold.woff','geneva-corraterie.webp','federal-palace-bern.webp','portrait.jpg'];
 for(const name of required){fs.copyFileSync(path.join(root,name),path.join(out,name));}
 for(const name of ['LICENSE-inter.txt','LICENSE-lora.txt','ja-private-banking.webp'])if(fs.existsSync(path.join(root,name)))fs.copyFileSync(path.join(root,name),path.join(out,name));
-fs.writeFileSync(path.join(out,'editor.html'),fs.readFileSync(path.join(out,'editor.html'),'utf8').replace(/content\.js\?v=[^"]+/g,'content.js?v='+version));
+// Refresh changed code automatically, including the draft editor and preview renderer.
+const scriptVersions=Object.fromEntries(['editor.js','publication-view.js'].map(name=>[name,crypto.createHash('sha256').update(fs.readFileSync(path.join(root,name))).digest('hex').slice(0,12)]));
+const versionScripts=html=>html.replace(/(editor\.js|publication-view\.js)(?:\?v=[^"]*)?(?=")/g,(match,name)=>name+'?v='+scriptVersions[name]);
+fs.writeFileSync(path.join(out,'editor.html'),versionScripts(fs.readFileSync(path.join(out,'editor.html'),'utf8').replace(/content\.js\?v=[^"]+/g,'content.js?v='+version)));
 fs.writeFileSync(path.join(out,'.nojekyll'),'');
 const pages=[['home',''],['analysis',''],['news',''],['about',''],['contact',''],['privacy',''],...data.articles.map(a=>['article',a.id]),...data.pages.map(p=>['page',p.id])];
 const cards=[];
@@ -54,7 +57,7 @@ function render(route,id,notFound=false){
   .replace(/(<nav class="footer-navigation"[^>]*>)[\s\S]*?(<\/nav>)/,(_,a,b)=>a+view.navigationMarkup(true)+b)
   .replace(/(<div class="footer-note" id="footer-note">)[\s\S]*?(<\/div>)/,(_,a,b)=>a+view.footerNoteMarkup()+b)
   .replace(/(<main id="main"[^>]*>)[\s\S]*?(<\/main>)/,(_,a,b)=>a+view.page(route,id)+b);
- return view.prepare(html);
+ return view.prepare(versionScripts(html));
 }
 for(const [route,id] of pages){
  const info=view.pageInfo(route,id),dest=path.join(out,info.path.slice(1),'index.html');
